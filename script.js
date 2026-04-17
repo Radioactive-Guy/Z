@@ -1,19 +1,11 @@
-const wrapper = document.querySelector('.wrapper');
-const question = document.querySelector('.question');
-const yesBtn = document.querySelector('.yes-btn');
-const noBtn = document.querySelector('.no-btn');
+document.querySelectorAll('.card').forEach((card) => {
+    const toggle = () => card.classList.toggle('flipped');
 
-const wrapperRect = wrapper.getBoundingClientRect();
-const noBtnRect = noBtn.getBoundingClientRect();
-
-yesBtn.addEventListener('click', () => {
-    question.innerHTML = 'See you @ The Sauce Code on Sunday :)';
-});
-
-noBtn.addEventListener('mouseover', () => {
-    const i = Math.floor(Math.random() * (wrapperRect.width - noBtnRect.width)) + 1;
-    const j = Math.floor(Math.random() * (wrapperRect.height - noBtnRect.height)) + 1;
-
-    noBtn.style.left = i + 'px';
-    noBtn.style.top = j + 'px';
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle();
+        }
+    });
 });
